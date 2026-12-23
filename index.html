@@ -3413,7 +3413,7 @@ body.scr-fac #fac #fSay,body.scr-words #words .say,body.scr-wmake #wmake .say{
   body.scr-fac #fac .fTop{display:contents!important;}
   body.scr-fac #fac .fTarget{grid-area:sub;justify-self:center;align-self:center;}
   body.scr-fac #fac .fNote{grid-area:sub;align-self:end!important;justify-self:center!important;width:min(440px,100%)!important;max-width:440px!important;}
-  body.scr-fac #fac .fMRow{grid-area:mach;justify-content:center!important;align-items:start!important;align-self:start!important;padding-top:clamp(28px,6dvh,48px)!important;gap:8px!important;}
+  body.scr-fac #fac .fMRow{grid-area:mach;justify-content:center!important;align-items:center!important;align-self:start!important;padding-top:clamp(28px,6dvh,48px)!important;gap:8px!important;}
   body.scr-fac #fac .fWork{grid-area:pad;align-self:center!important;justify-self:stretch!important;width:100%!important;}
   body.scr-fac #fac .fPad{width:100%!important;gap:clamp(5px,1.1dvh,10px)!important;}
   body.scr-fac #fac #fSay{grid-area:say;}
@@ -3691,6 +3691,15 @@ body.scr-write #write.blankTab .wrPeek{right:-6px!important;bottom:-6px!importan
 /* 내 공책 모달이 홈 버튼(z-index:50)보다 항상 위에 뜨도록 */
 #noteBook.on,#noteBook{z-index:80!important;}
 /* ── 앱 전체 스피커 버튼 통일 (노란 동그라미 + 네이비 아이콘) ── */
+body.scr-fac #fac.free:not(.hascur) .fMB .fHear{display:none!important;}
+@media (orientation:portrait){
+  body.scr-fac #fac.free .fMRow{
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  }
+  body.scr-fac #fac.free .fMB{
+    flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:auto!important;
+  }
+}
 body #fSpk,body.scr-fac #fac #fRead,body.scr-fac #fac #fHear,body #mis .ask #again,body #lsSpk,body #wqSpk,body #trSpk,body .nbSay,body button.spk{
   background:#FFE9B8!important;
   border:2px solid #F0C26B!important;
