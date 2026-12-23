@@ -2100,18 +2100,15 @@ button.vb,button.vback,button.arw,button.homeb,.hqGrid button,.fGoal,.wqOpt,.stC
    body.scr-write / body.scr-mis 클래스는 sync.js가 붙입니다.
    ========================================================================== */
 
-/* ── 뒤로가기: 컴팩트 라운드 < 버튼 (쓰기·미션에서만) ───────────────────── */
+/* ── 홈 버튼: 컴팩트 라운드 🏠 집 아이콘 (한 단계 뒤로가기 .vback `<` 와 구분) ── */
 body.scr-write #homeBtn,body.scr-mis #homeBtn{
   left:14px;top:12px;width:40px;height:40px;min-height:0;padding:0;
   border-radius:14px!important;background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;
   box-shadow:0 3px 10px rgba(33,50,94,.10)!important;display:grid;place-items:center;
 }
-body.scr-write #homeBtn svg,body.scr-mis #homeBtn svg{display:none!important;}
-body.scr-write #homeBtn::before,body.scr-mis #homeBtn::before{
-  content:"";display:block;width:10px;height:10px;margin-left:4px;
-  border-left:3px solid #21325E;border-bottom:3px solid #21325E;border-radius:2px;
-  transform:rotate(45deg);
-}
+body.scr-write #homeBtn svg,body.scr-mis #homeBtn svg{display:block!important;width:22px!important;height:22px!important;}
+body.scr-write #homeBtn svg path,body.scr-mis #homeBtn svg path{stroke:#21325E!important;stroke-width:2.6!important;}
+body.scr-write #homeBtn::before,body.scr-mis #homeBtn::before{display:none!important;content:none!important;}
 body.scr-write #homeBtn:active,body.scr-mis #homeBtn:active{transform:translateY(1px);}
 
 /* ==========================================================================
@@ -2464,7 +2461,7 @@ body.scr-write #fsBtn svg,body.scr-mis #fsBtn svg{width:19px;height:19px;}
    body.scr-* 클래스와 has-vback 토글은 sync.js가 붙입니다.
    ========================================================================== */
 
-/* ── 공통: 컴팩트 라운드 < 뒤로가기 · 상단 바 ─────────────────────────── */
+/* ── 공통: 컴팩트 라운드 🏠 홈 버튼 · 상단 바 ─────────────────────────── */
 body.scr-vil #homeBtn,body.scr-words #homeBtn,body.scr-wmake #homeBtn,
 body.scr-wordq #homeBtn,body.scr-fac #homeBtn,body.scr-listen #homeBtn,body.scr-train #homeBtn{
   left:14px;top:12px;width:40px;height:40px;min-height:0;padding:0;
@@ -2472,13 +2469,11 @@ body.scr-wordq #homeBtn,body.scr-fac #homeBtn,body.scr-listen #homeBtn,body.scr-
   box-shadow:0 3px 10px rgba(33,50,94,.10)!important;
 }
 body.scr-vil #homeBtn svg,body.scr-words #homeBtn svg,body.scr-wmake #homeBtn svg,
-body.scr-wordq #homeBtn svg,body.scr-fac #homeBtn svg,body.scr-listen #homeBtn svg,body.scr-train #homeBtn svg{display:none!important;}
+body.scr-wordq #homeBtn svg,body.scr-fac #homeBtn svg,body.scr-listen #homeBtn svg,body.scr-train #homeBtn svg{display:block!important;width:22px!important;height:22px!important;}
+body.scr-vil #homeBtn svg path,body.scr-words #homeBtn svg path,body.scr-wmake #homeBtn svg path,
+body.scr-wordq #homeBtn svg path,body.scr-fac #homeBtn svg path,body.scr-listen #homeBtn svg path,body.scr-train #homeBtn svg path{stroke:#21325E!important;stroke-width:2.6!important;}
 body.scr-vil #homeBtn::before,body.scr-words #homeBtn::before,body.scr-wmake #homeBtn::before,
-body.scr-wordq #homeBtn::before,body.scr-fac #homeBtn::before,body.scr-listen #homeBtn::before,body.scr-train #homeBtn::before{
-  content:"";display:block;width:10px;height:10px;margin-left:4px;
-  border-left:3px solid #21325E;border-bottom:3px solid #21325E;border-radius:2px;
-  transform:rotate(45deg);
-}
+body.scr-wordq #homeBtn::before,body.scr-fac #homeBtn::before,body.scr-listen #homeBtn::before,body.scr-train #homeBtn::before{display:none!important;content:none!important;}
 body.has-vback #homeBtn{display:none!important;}
 
 body.scr-vil .vback,body.scr-wmake .vback,body.scr-wordq .vback,body.scr-listen .vback,body.scr-train .vback{
@@ -3226,6 +3221,433 @@ body.scr-train #train.peek #trHideB.trHideB{background:#FFFDF8!important;opacity
 /* ── 소리 찾기: 단계가 6개로 늘어도 칩 글자가 세로로 찢어지지 않게 두 줄 허용 ── */
 body.scr-listen #lsChips,body.scr-train #trChips{flex-wrap:wrap!important;row-gap:5px!important;}
 body.scr-listen #lsChips .stChip,body.scr-train #trChips .stChip{white-space:nowrap!important;flex:none!important;}
+
+/* ==========================================================================
+   반응형 최적화 (2026-12-23)
+   세로 폰(390×844·320×720) · 좁은 창 · 펼친 폴드(884×1104·720×840)
+   · 태블릿 가로(1024×768·1280×800) · 가로 폰(844×390·915×412·640×360+)
+   --------------------------------------------------------------------------
+   1) #home : 가로/태블릿 넓은 화면 2단(좌: 로고·되찾은 글자·영웅 vs 악당 /
+              우: 3×2 카드). 세로 태블릿·정사각 폴드는 높이에 맞춰 --u를 키워
+              화면 폭을 넓게 사용(카드 비율도 태블릿에 맞게 살짝 낮춤).
+   2) #fac  : .top이 flex로 줄어들며 탭이 글자 칸을 덮던 문제 수정(flex:none).
+              넓은 화면: 탭 최대 380px 중앙 정렬.
+              가로 화면: 좌(글자·기계) / 우(키보드) 2단, 가로 폰은 컴팩트.
+   3) #write: 캔버스 크기를 실제 세로 예산에 맞춰 보정(넘침 제거).
+              가로 폰: 좌(캔버스) / 우(탭·글자·도구) 2단.
+   4) #mis·#vil·#wordq·#listen·#train : 가로 폰 컴팩트 배치(겹침·잘림 제거).
+   5) 좁은 폰: 글자 공장 키보드 가로 넘침 제거, 쓰기 도구 한 줄 유지.
+   6) 아래 문장(.say)은 왼쪽 아래 [ ] 전체화면 버튼을 피해 좌측 여백 확보.
+   ========================================================================== */
+
+/* ── 0. 아래 문장(.say)이 왼쪽 아래 [ ] 전체화면 버튼과 겹치지 않게 ─────── */
+body.scr-mis #mis #misSay,body.scr-write #write #wrSay,body.scr-vil #vil #vilSay,
+body.scr-wordq #wordq #wqSay,body.scr-listen #listen #lsSay,body.scr-train #train #trSay,
+body.scr-fac #fac #fSay,body.scr-words #words .say,body.scr-wmake #wmake .say{
+  padding-left:46px!important;padding-right:10px!important;
+}
+
+/* ==========================================================================
+   1. 홈 (#home)
+   ========================================================================== */
+
+/* 1-A. 세로 태블릿 · 정사각 폴드 (700px 이상, 세로/정사각) */
+@media (min-width:700px) and (max-aspect-ratio:11/10){
+  #home{
+    --u:calc(min((100vw - 12px)/756, (100dvh - 8px)/1122));
+    width:calc(var(--u)*756)!important;
+    max-width:min(100vw, 940px)!important;
+    height:100dvh!important;
+    padding:calc(var(--u)*36) calc(var(--u)*34) calc(var(--u)*8)!important;
+  }
+  #home .homeLogo{width:calc(var(--u)*224);}
+  #home .gotPill{height:calc(var(--u)*78);margin-top:calc(var(--u)*10);}
+  #home .heroBattle{
+    min-height:calc(var(--u)*300)!important;
+    margin:calc(var(--u)*10) 0 calc(var(--u)*24)!important;
+  }
+  #home .worlds{gap:calc(var(--u)*26) calc(var(--u)*26)!important;}
+  #home .world{
+    aspect-ratio:196/238!important;
+    padding:calc(var(--u)*12) calc(var(--u)*8) calc(var(--u)*12)!important;
+  }
+  #home .world b{font-size:calc(var(--u)*32)!important;}
+  #home .world .wbar{width:calc(var(--u)*150)!important;height:calc(var(--u)*14)!important;margin-top:calc(var(--u)*7)!important;}
+  #home .parent{padding-top:calc(var(--u)*12);}
+}
+
+/* 1-B. 가로 태블릿 · 펼친 폴드 가로 · 가로 폰: 좌우 2단 */
+@media (min-width:700px) and (min-aspect-ratio:11/10),
+       (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  #home{--u:calc(min((100vw - 8px)/1300, (100dvh - 4px)/660));}
+  #home.on{
+    display:grid!important;
+    grid-template-columns:calc(var(--u)*562) calc(var(--u)*645)!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    grid-template-areas:"top worlds" "battle worlds" "parent worlds"!important;
+    column-gap:calc(var(--u)*37)!important;
+    row-gap:0!important;
+    width:calc(var(--u)*1300)!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    min-height:0!important;
+    padding:calc(var(--u)*22) calc(var(--u)*28) calc(var(--u)*10)!important;
+    align-items:stretch!important;
+    align-content:center!important;
+    justify-content:center!important;
+    margin:0 auto!important;
+    text-align:center;
+    overflow:visible!important;
+  }
+  #home .homeTop{grid-area:top;align-self:start!important;}
+  #home .homeLogo{width:calc(var(--u)*236);}
+  #home .gotPill{height:calc(var(--u)*80);margin-top:calc(var(--u)*8);}
+  #home .heroBattle{
+    grid-area:battle!important;
+    align-self:center!important;
+    margin:calc(var(--u)*8) 0!important;
+    min-height:calc(var(--u)*318)!important;
+  }
+  #home .worlds{
+    grid-area:worlds!important;
+    align-self:center!important;
+    align-content:center!important;
+  }
+  #home .parent{grid-area:parent!important;align-self:end!important;padding-top:calc(var(--u)*6);margin:0!important;}
+}
+
+/* ==========================================================================
+   2. 글자 공장 (#fac)
+   ========================================================================== */
+@media (min-width:600px){
+  body.scr-fac #fac > .top{flex:0 0 auto!important;flex-wrap:wrap!important;row-gap:6px!important;}
+  body.scr-fac #fac > .top h1{flex:1 1 100%!important;}
+  body.scr-fac #fac > .top .fMode{
+    flex:0 0 auto!important;
+    width:min(100%,380px)!important;max-width:380px!important;
+    margin:0 auto!important;padding:0!important;
+  }
+}
+
+/* 좁은 폰: 키보드가 화면 폭을 넘지 않도록 */
+@media (max-width:699px){
+  body.scr-fac #fac:not(.free){--fb:clamp(34px, min(calc((100vw - 62px)/7), 12.2vw, calc((100dvh - 380px)/4.1)), 98px)!important;}
+  body.scr-fac #fac.free{--fb:clamp(34px, min(calc((100vw - 44px)/7.4), 10.4vw, calc((100dvh - 410px)/4.4)), 90px)!important;}
+}
+@media (max-width:360px){
+  body.scr-fac #fac.free{--fb:clamp(34px, min(calc((100vw - 44px)/6.2), 12.5vw, calc((100dvh - 420px)/4.6)), 56px)!important;}
+  body.scr-fac #fac.free #fRowC,body.scr-fac #fac.free #fRowV{grid-template-columns:repeat(6,var(--fb))!important;}
+}
+
+/* 가로 화면: 좌(글자·기계) / 우(키보드) 2단 */
+@media (min-width:700px) and (min-aspect-ratio:11/10),
+       (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  body.scr-fac #fac{
+    --fsl:clamp(44px, min(calc((100vw - 340px)/6.2), calc((100dvh - 230px)/1.45)), 100px);
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto!important;
+    grid-template-areas:"top top" "sub pad" "mach pad" "say say"!important;
+    height:100dvh!important;min-height:0!important;
+    padding:8px 16px 6px!important;
+    gap:6px 14px!important;
+    align-items:stretch!important;align-content:stretch!important;justify-content:stretch!important;
+  }
+  body.scr-fac #fac.free{
+    --fsl:clamp(40px, min(calc((100vw - 520px)/7), calc((100dvh - 210px)/1.5)), 84px);
+    grid-template-areas:"top top" "sub sub" "mach pad" "say say"!important;
+  }
+  body.scr-fac #fac.free .fLine{--lh:clamp(40px, min(7.4vw, 7.4dvh), 86px)!important;}
+  body.scr-fac #fac.free .fNB button{height:40px!important;min-height:40px!important;}
+  body.scr-fac #fac > .top{
+    grid-area:top;flex-wrap:nowrap!important;padding:0 54px!important;
+    min-height:40px!important;row-gap:0!important;column-gap:10px!important;
+  }
+  body.scr-fac #fac > .top h1{flex:0 0 auto!important;font-size:clamp(20px,2.6vw,26px)!important;}
+  body.scr-fac #fac > .top .fMode{
+    flex:0 0 auto!important;width:auto!important;max-width:none!important;
+    margin:0 0 0 auto!important;gap:6px!important;
+  }
+  body.scr-fac #fac .fMode .vb:not(#fBook){
+    flex:0 0 auto!important;min-width:94px!important;height:40px!important;min-height:40px!important;
+    padding:0 16px!important;font-size:16px!important;
+  }
+  body.scr-fac #fac .fMode .buddy{width:34px!important;height:34px!important;display:block!important;}
+  body.scr-fac #fac .fMode #fBook{width:40px!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0!important;font-size:19px!important;}
+  body.scr-fac #fac .fTop{display:contents!important;}
+  body.scr-fac #fac .fTarget{grid-area:sub;justify-self:center;align-self:center;}
+  body.scr-fac #fac .fNote{grid-area:sub;align-self:center!important;justify-self:stretch!important;width:auto!important;}
+  body.scr-fac #fac .fMRow{grid-area:mach;justify-content:center!important;align-items:center!important;align-self:center!important;gap:8px!important;}
+  body.scr-fac #fac .fWork{grid-area:pad;align-self:center!important;justify-self:stretch!important;width:100%!important;}
+  body.scr-fac #fac .fPad{width:100%!important;gap:clamp(5px,1.1dvh,10px)!important;}
+  body.scr-fac #fac #fSay{grid-area:say;}
+  /* 키보드 */
+  body.scr-fac #fac:not(.free){--fb:clamp(34px, min(calc((100vw - 112px)/14.4), calc((100dvh - 110px)/4.2)), 76px)!important;}
+  body.scr-fac #fac.free{--fb:clamp(34px, min(calc((100vw - 140px)/12.4), calc((100dvh - 148px)/5)), 72px)!important;}
+  body.scr-fac #fac.free #fRowC,body.scr-fac #fac.free #fRowV{grid-template-columns:repeat(6,var(--fb))!important;}
+  body.scr-fac #fac .fRow{gap:clamp(5px,1.1vw,8px)!important;}
+  /* 기계 */
+  body.scr-fac #fac .fSlot,body.scr-fac #fac .fOut{width:var(--fsl)!important;font-size:calc(var(--fsl)*.62)!important;}
+  body.scr-fac #fac .fMach .fBadd{width:calc(var(--fsl)*.78)!important;font-size:clamp(11px,1.5vw,15px)!important;}
+  body.scr-fac #fac .fMach i{font-size:calc(var(--fsl)*.42)!important;}
+  body.scr-fac #fac .fMach{gap:6px!important;padding:8px 10px!important;border-radius:20px!important;}
+  body.scr-fac #fac .fMB{gap:6px!important;}
+  body.scr-fac #fac .fMB button{width:36px!important;height:36px!important;}
+  body.scr-fac #fac .fMB button svg{width:18px!important;height:18px!important;}
+  /* 다음 글자 버튼은 왼쪽 기계 아래 자리에 (가운데 고정 오버레이가 양쪽을 가리지 않게) */
+  body.scr-fac #fac .fNext.on{
+    position:static!important;grid-area:mach!important;align-self:end!important;justify-self:center!important;
+    height:40px!important;min-height:40px!important;padding:0 22px!important;font-size:16px!important;z-index:5!important;
+  }
+}
+
+/* ==========================================================================
+   3. 따라 써 봐 (#write)
+   ========================================================================== */
+/* 세로 기본: 실제 세로 예산에 맞춰 캔버스 크기 보정 */
+body.scr-write #write{--wr-pad:clamp(200px, min(88vw, calc(100dvh - 515px)), 560px)!important;}
+@media (min-width:700px) and (min-aspect-ratio:4/5){
+  body.scr-write #write{--wr-pad:clamp(220px, min(62vw, calc(100dvh - 380px)), 600px)!important;}
+  body.scr-write #write.blankTab .wrPad{width:clamp(220px, min(68vw, calc(100dvh - 280px)), 760px)!important;}
+}
+body.scr-write #write.blankTab .wrPeek{right:-6px!important;bottom:-6px!important;}
+/* 좁은 폰: 도구 버튼 한 줄 유지 */
+@media (max-width:380px){
+  body.scr-write #write .wrBar{gap:5px!important;}
+  body.scr-write #write .wrBar>button:not(#wrDone):not(.frOnly),
+  body.scr-write #write .wrBar>button.frOnly{padding:0 9px!important;font-size:14px!important;}
+  body.scr-write #write .vbar .pens{gap:5px!important;}
+  body.scr-write #write .vbar .pens .pen{width:30px!important;height:30px!important;}
+}
+/* 가로 폰: 좌(캔버스) / 우(탭·글자·도구) 2단 */
+@media (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  body.scr-write #write{
+    display:grid!important;
+    grid-template-columns:auto minmax(0,340px)!important;
+    grid-template-rows:auto auto auto minmax(0,1fr) auto!important;
+    grid-template-areas:"top top" "pad tabs" "pad strip" "pad tools" "say say"!important;
+    height:100dvh!important;min-height:0!important;
+    padding:6px 14px 6px!important;
+    gap:5px 16px!important;
+    align-items:center!important;align-content:stretch!important;justify-content:center!important;
+  }
+  body.scr-write #write > .top{grid-area:top;width:100%;min-height:36px!important;padding-left:46px!important;}
+  body.scr-write #write > .top h1{font-size:clamp(19px,2.4vw,24px)!important;}
+  body.scr-write #write > .wrTabs{grid-area:tabs;align-self:center!important;}
+  body.scr-write #write > #wrStrip{grid-area:strip;align-self:center!important;}
+  body.scr-write #write > .wrMain{display:contents!important;}
+  body.scr-write #write > .wrMain > #wrPad{
+    grid-area:pad;align-self:center!important;justify-self:end!important;
+    width:min(calc(100dvh - 112px), calc(100vw - 430px))!important;
+  }
+  body.scr-write #write.blankTab #wrPad{width:min(calc(100dvh - 112px), calc(100vw - 430px))!important;}
+  body.scr-write #write.blankTab .wrPeek{right:-6px!important;bottom:-6px!important;}
+  body.scr-write #write > .wrMain > .wrBar{grid-area:tools;align-self:center!important;justify-self:stretch!important;}
+  body.scr-write #write > #wrSay{grid-area:say;width:100%;}
+  body.scr-write #write .wrTabs{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
+    width:340px!important;max-width:100%!important;justify-content:stretch!important;
+  }
+  body.scr-write #write .wrTabs #wrT9{
+    grid-column:auto!important;justify-self:stretch!important;min-width:0!important;
+    height:32px!important;min-height:32px!important;padding:0 4px!important;font-size:13.5px!important;
+  }
+  body.scr-write #write .wrTabs .vb{height:32px!important;min-height:32px!important;font-size:14px!important;padding:0 3px!important;}
+  body.scr-write #write .wrStrip{
+    grid-template-columns:repeat(var(--n,7),minmax(0,1fr))!important;gap:5px!important;
+    width:340px!important;max-width:100%!important;
+  }
+  body.scr-write #write .wrS{font-size:22px!important;border-radius:10px!important;}
+  body.scr-write #write .wrBar{
+    flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;
+    align-items:center!important;gap:6px!important;width:340px!important;max-width:100%!important;
+  }
+  body.scr-write #write .wrBar .pens{flex-basis:100%!important;gap:6px!important;}
+  body.scr-write #write .vbar .pens .pen{width:28px!important;height:28px!important;}
+  body.scr-write #write .wrBar>button:not(#wrDone):not(.frOnly),
+  body.scr-write #write .wrBar>button.frOnly{
+    min-width:0!important;height:32px!important;min-height:32px!important;padding:0 10px!important;font-size:13.5px!important;
+  }
+  body.scr-write #write #wrDone{flex:1 0 100%!important;height:44px!important;min-height:44px!important;font-size:19px!important;}
+  body.scr-write #write .wrPeek{width:56px!important;height:56px!important;right:-8px!important;bottom:-8px!important;}
+  body.scr-write #write .stamp{width:64px!important;height:64px!important;font-size:13px!important;left:-4px!important;bottom:-6px!important;}
+  body.scr-write #write .say{font-size:14.5px!important;min-height:18px!important;margin-top:0!important;line-height:1.25!important;}
+}
+
+/* ==========================================================================
+   4. 가로 폰 컴팩트: 미션 · 소리 찾기 · 받침 기차 · 낱말 구출 · 글자 마을
+   ========================================================================== */
+@media (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  /* 공통 상단바 */
+  body:not(.scr-home) .screen > .top{min-height:38px!important;}
+  body.scr-mis #mis > .top,body.scr-vil #vil > .top,body.scr-wordq #wordq > .top,
+  body.scr-listen #listen > .top,body.scr-train #train > .top,body.scr-fac #fac > .top{
+    min-height:38px!important;
+  }
+  body.scr-vil #vil > .top h1,body.scr-wordq #wordq > .top h1,
+  body.scr-listen #listen > .top h1,body.scr-train #train > .top h1{
+    font-size:clamp(19px,2.5vw,24px)!important;
+  }
+  body.scr-vil #vil > .top .buddy,body.scr-listen #listen > .top .buddy,body.scr-train #train > .top .buddy{width:28px!important;height:28px!important;}
+  body.scr-vil #fsBtn,body.scr-wordq #fsBtn,body.scr-listen #fsBtn,body.scr-train #fsBtn,
+  body.scr-mis #fsBtn,body.scr-write #fsBtn,body.scr-fac #fsBtn{
+    width:30px!important;height:30px!important;left:5px!important;bottom:5px!important;border-radius:10px!important;
+  }
+  body.scr-vil #fsBtn svg,body.scr-wordq #fsBtn svg,body.scr-listen #fsBtn svg,body.scr-train #fsBtn svg,
+  body.scr-mis #fsBtn svg,body.scr-write #fsBtn svg,body.scr-fac #fsBtn svg{width:15px!important;height:15px!important;}
+
+  /* ── 글자 마을 (#vil) ── */
+  body.scr-vil #vil{padding:6px 14px 6px!important;gap:5px!important;}
+  body.scr-vil #vil #vilSay{font-size:14px!important;min-height:18px!important;}
+  body.scr-vil #vDetail{gap:5px!important;}
+  body.scr-vil #vDetail .hName{font-size:21px!important;}
+  body.scr-vil #vDetail .vNum{font-size:20px!important;}
+  body.scr-vil #vDetail .vGoRow .go2{min-height:42px!important;font-size:18px!important;}
+
+  /* ── 미션 (#mis) ── */
+  body.scr-mis #mis{gap:5px!important;padding:6px 14px 6px!important;}
+  body.scr-mis #mis #misSay{font-size:14.5px!important;min-height:18px!important;}
+  body.scr-mis #mis .road{--w:clamp(46px,13dvh,72px)!important;height:calc(var(--w)*1.24 + 26px)!important;}
+  body.scr-mis #mis .road .gauge{left:8px;right:calc(var(--w) + 2px);bottom:6px!important;padding:3px!important;}
+  body.scr-mis #mis .road .gauge i{height:9px!important;}
+  body.scr-mis #mis .runner,body.scr-mis #mis .road .goal{bottom:10px!important;}
+  body.scr-mis #mis .ask{padding:4px 16px!important;gap:6px!important;}
+  body.scr-mis #mis .ask::after{left:32px!important;}
+  body.scr-mis #mis .ask h2{font-size:clamp(18px,min(4.6vw,5.6dvh),24px)!important;}
+  body.scr-mis #mis #q{gap:6px!important;}
+  body.scr-mis #mis .opts{gap:clamp(8px,2.4vw,16px)!important;}
+  body.scr-mis #mis .opts .let{width:clamp(72px,min(21vw,25dvh),104px)!important;border-radius:18px!important;font-size:clamp(38px,min(10vw,12dvh),56px)!important;}
+  body.scr-mis #mis .blk{width:clamp(56px,min(15vw,19dvh),84px)!important;border-radius:16px!important;font-size:clamp(32px,min(8vw,10dvh),46px)!important;}
+  body.scr-mis #mis .eq{font-size:clamp(26px,min(5.2vw,6.6dvh),44px)!important;}
+  body.scr-mis #mis .mach{padding:8px!important;border-width:1.5px!important;border-radius:20px!important;gap:6px!important;}
+  body.scr-mis #mis .mach.side .slot{width:clamp(48px,min(9.5vw,11.5dvh),84px)!important;height:clamp(84px,min(19vw,22dvh),150px)!important;font-size:clamp(36px,6.4dvh,56px)!important;}
+  body.scr-mis #mis .mach.stack .slot{width:clamp(96px,min(20vw,24dvh),170px)!important;height:clamp(40px,min(9vw,10dvh),70px)!important;font-size:clamp(32px,5.2dvh,50px)!important;}
+  body.scr-mis #mis .mach .out{font-size:clamp(64px,min(15vw,18dvh),110px)!important;}
+  body.scr-mis #mis .story svg{width:min(52vw,220px,calc((100dvh - 210px)*.62))!important;}
+  body.scr-mis #mis .mlab{font-size:15px!important;margin-top:6px!important;}
+  body.scr-mis #mis #again,body.scr-mis #mis #nextBtn.on{height:44px!important;min-height:44px!important;font-size:17px!important;}
+  body.scr-mis #mis #again svg{width:20px!important;height:20px!important;}
+
+  /* ── 글자 공장/낱말 구출/소리 찾기/받침 기차 공통 칩 · 게이지 ── */
+  body.scr-listen #lsChips,body.scr-train #trChips{gap:4px!important;row-gap:4px!important;}
+  body.scr-listen #lsChips .stChip,body.scr-train #trChips .stChip{
+    height:25px!important;min-height:25px!important;padding:0 8px 0 5px!important;font-size:11.5px!important;gap:4px!important;
+  }
+  body.scr-listen #lsChips .stChip i,body.scr-train #trChips .stChip i{width:15px!important;height:15px!important;font-size:9.5px!important;}
+  body.scr-wordq #wordq .tRoad,body.scr-listen #listen .tRoad,body.scr-train #train .tRoad{
+    --w:clamp(36px,9.2dvh,54px)!important;height:calc(var(--w) + 24px)!important;padding:4px 4px 5px!important;
+  }
+  body.scr-wordq #wordq .tRoad .gauge,body.scr-listen #listen .tRoad .gauge,body.scr-train #train .tRoad .gauge{
+    left:8px!important;right:8px!important;bottom:5px!important;padding:2px!important;gap:2px!important;
+  }
+  body.scr-wordq #wordq .tRoad .gauge i,body.scr-listen #listen .tRoad .gauge i,body.scr-train #train .tRoad .gauge i{height:8px!important;}
+  body.scr-wordq #wordq .tRoad .runner,body.scr-wordq #wordq .tRoad .goal,
+  body.scr-listen #listen .tRoad .runner,body.scr-listen #listen .tRoad .goal,
+  body.scr-train #train .tRoad .runner,body.scr-train #train .tRoad .goal{bottom:16px!important;}
+
+  /* ── 낱말 구출 (#wordq) ── */
+  body.scr-wordq #wordq{padding:6px 14px 6px!important;gap:5px!important;}
+  body.scr-wordq #wordq #wqSay{font-size:14.5px!important;min-height:18px!important;}
+  body.scr-wordq #wqMain{gap:7px!important;padding:0!important;}
+  body.scr-wordq .wqAsk{padding:5px 12px 5px 10px!important;gap:8px!important;border-radius:20px!important;}
+  body.scr-wordq .wqPic{font-size:clamp(44px,min(11dvh,11vw),68px)!important;}
+  body.scr-wordq .wqAsk .spk{width:36px!important;height:36px!important;}
+  body.scr-wordq .wqAsk .spk svg{width:18px!important;height:18px!important;}
+  body.scr-wordq .wqOpt{padding:4px 12px!important;font-size:clamp(22px,min(4.8dvh,5.2vw),34px)!important;min-width:clamp(56px,10dvh,84px)!important;border-radius:16px!important;}
+  body.scr-wordq .lsHint{height:32px!important;min-height:32px!important;font-size:14px!important;padding:0 10px!important;}
+
+  /* ── 소리 찾기 (#listen) ── */
+  body.scr-listen #listen{padding:6px 14px 6px!important;gap:5px!important;}
+  body.scr-listen #listen #lsSay{font-size:14.5px!important;min-height:18px!important;}
+  body.scr-listen .lsAsk{padding:3px 12px 3px 5px!important;gap:6px!important;}
+  body.scr-listen .lsAsk .spk{width:34px!important;height:34px!important;}
+  body.scr-listen .lsAsk .spk svg{width:17px!important;height:17px!important;}
+  body.scr-listen .lsAsk b{font-size:clamp(16px,4.2vw,19px)!important;}
+  body.scr-listen .lsHint{height:32px!important;min-height:32px!important;font-size:14px!important;padding:0 10px!important;}
+  body.scr-listen #lsSky{gap:6px 10px!important;padding:2px 2px 0!important;min-height:0!important;align-content:center!important;flex:1 1 0!important;}
+  body.scr-listen .balloon{width:clamp(54px,min(14.5vw,18dvh),74px)!important;font-size:clamp(24px,5vw,32px)!important;}
+  body.scr-listen .balloon i{bottom:-26px!important;height:24px!important;background-size:100% 100%!important;}
+  body.scr-listen .balloon i{bottom:-26px!important;height:24px!important;}
+  body.scr-listen.choosing #listen.choosing .lsSky{padding:20px 6px 6px!important;gap:8px 12px!important;}
+  body.scr-listen.choosing #listen.choosing .lbBall{width:clamp(62px,18vw,92px)!important;}
+  body.scr-listen.choosing #listen.choosing .lbTxt{font-size:clamp(30px,7.6vw,48px)!important;-webkit-text-stroke:1.5px #21325E!important;}
+  body.scr-listen.choosing #listen.choosing .lbStr{height:18px!important;}
+  body.scr-listen.choosing #listen.choosing .lbTag{padding:3px 8px!important;box-shadow:0 2px 6px rgba(33,50,94,.08)!important;}
+  body.scr-listen.choosing #listen.choosing .lbTag b{font-size:13px!important;}
+  body.scr-listen.choosing #listen.choosing .lbTag .tcN{font-size:11px!important;}
+
+  /* ── 받침 기차 (#train) ── */
+  body.scr-train #train{padding:6px 14px 6px!important;gap:5px!important;}
+  body.scr-train #train #trSay{font-size:14.5px!important;min-height:18px!important;}
+  body.scr-train #train .trTrain{min-height:0!important;}
+  body.scr-train #train .trMain{flex:1 1 auto!important;min-height:0!important;padding-top:0!important;gap:10px!important;align-items:center!important;}
+  body.scr-train #train .trAsk{
+    flex-direction:row!important;min-width:0!important;max-width:100%!important;
+    padding:4px 9px!important;gap:6px!important;flex-wrap:nowrap!important;border-radius:18px!important;
+  }
+  body.scr-train #train .trAsk .trPic{font-size:clamp(28px,5.2dvh,40px)!important;}
+  body.scr-train #train .trAsk b{font-size:clamp(20px,4dvh,28px)!important;}
+  body.scr-train #train .trAsk .spk{width:30px!important;height:30px!important;}
+  body.scr-train #train .trAsk .spk svg{width:15px!important;height:15px!important;}
+  body.scr-train #train .trAsk .trHideB{font-size:11.5px!important;padding:2px 6px!important;}
+  body.scr-train #train .trAsk .lsHint{height:30px!important;min-height:30px!important;font-size:13px!important;padding:0 8px!important;}
+  body.scr-train #train .wg .trBox,body.scr-train #train .wg .trSlot{
+    width:clamp(34px,min(10dvh,8.5vw),56px)!important;height:clamp(34px,min(10dvh,8.5vw),56px)!important;
+    font-size:clamp(24px,min(7.4dvh,6vw),40px)!important;border-radius:10px!important;
+  }
+  body.scr-train #train .trStack .trSlot{
+    width:clamp(30px,min(7.4dvh,6.2vw),46px)!important;height:clamp(24px,min(6dvh,5vw),38px)!important;
+    font-size:clamp(20px,min(5.2dvh,4.4vw),32px)!important;
+  }
+  body.scr-train #train .trEng svg{width:clamp(56px,min(12dvh,10vw),92px)!important;}
+  body.scr-train #train .wg{padding:4px 6px 5px!important;margin-bottom:6px!important;gap:3px!important;}
+  body.scr-train #train .wg::before,body.scr-train #train .wg::after{width:14px!important;height:14px!important;bottom:-10px!important;}
+  body.scr-train #train .wg .trArrow{font-size:clamp(20px,min(4.6dvh,4vw),32px)!important;}
+  body.scr-train #train .trRail{height:12px!important;}
+  body.scr-train #train .trYard{flex:0 0 auto!important;min-height:0!important;gap:8px 10px!important;}
+  body.scr-train #train .trPick{
+    width:clamp(52px,min(10dvh,9vw),72px)!important;height:clamp(44px,min(8.4dvh,7.4vw),62px)!important;border-radius:14px!important;
+  }
+  body.scr-train #train .trPick b{font-size:clamp(28px,min(5.4dvh,4.8vw),42px)!important;}
+  body.scr-train #train .trPick i{width:14px!important;height:14px!important;bottom:-8px!important;border-width:2.5px!important;}
+  /* 기차 고르기(choosing) */
+  body.scr-train #train.choosing > .top{min-height:32px!important;}
+  body.scr-train #train.choosing .trYard{gap:0!important;padding-top:0!important;}
+  body.scr-train #train.choosing .say{font-size:13px!important;min-height:16px!important;}
+  body.scr-train #train.choosing .rtG{min-height:0!important;}
+}
+
+/* 넓은 가로 쓰기 화면: 모서리 응원 캐릭터(.wrPeek)가 아래 문장(.say)을 살짝 가리지 않게 */
+@media (min-width:700px) and (min-aspect-ratio:4/5) and (min-height:541px){
+  body.scr-write #write .wrPeek{right:-14px!important;bottom:-8px!important;}
+}
+
+/* 아주 낮은 가로 화면(≤380px, 예: 640×360 구형 가로 폰) 미세 보정 */
+@media (orientation:landscape) and (max-height:380px) and (min-width:600px){
+  body:not(.scr-home) .screen > .top,
+  body.scr-vil #vil > .top,body.scr-wordq #wordq > .top,body.scr-listen #listen > .top,
+  body.scr-train #train > .top,body.scr-fac #fac > .top,body.scr-mis #mis > .top{min-height:32px!important;}
+  body.scr-vil #vil .bigH svg{height:clamp(88px, calc(100dvh - 252px), 180px)!important;}
+  body.scr-vil #vDetail{gap:3px!important;}
+  body.scr-vil #vDetail .hName{font-size:18px!important;}
+  body.scr-vil #vDetail .vLab{font-size:12px!important;gap:4px!important;}
+  body.scr-vil #vDetail .vLab svg{width:15px!important;height:15px!important;}
+  body.scr-vil #vDetail .vNum{font-size:17px!important;}
+  body.scr-vil #vDetail .hbar i{height:9px!important;}
+  body.scr-vil #vDetail .gbar svg{width:13px!important;height:13px!important;}
+  body.scr-vil #vDetail .arw{width:32px!important;height:32px!important;}
+  body.scr-vil #vDetail .arw svg{width:14px!important;height:14px!important;}
+  body.scr-vil #vDetail .vGoRow .go2{min-height:34px!important;font-size:15px!important;}
+  body.scr-vil #vDetail .hbar,body.scr-vil #vDetail .gbar{padding:3px!important;}
+  body.scr-vil #vil #vilSay{font-size:13px!important;min-height:16px!important;}
+  body.scr-train #train .trMain{flex-direction:row!important;}
+  body.scr-train #train .trYard{padding-bottom:0!important;}
+  body.scr-train #train .trAsk{padding:3px 8px!important;}
+  body.scr-train #train .trAsk .trPic{font-size:24px!important;}
+  body.scr-train #train .trYard{gap:4px 8px!important;}
+  body.scr-train #train .trPick{width:46px!important;height:40px!important;}
+  body.scr-train #train .trPick b{font-size:24px!important;}
+}
 </style>
 </head>
 <body>
@@ -5309,6 +5731,78 @@ hot?hot.ready(start):start(hot?.data??{});
           lsSay.textContent='반짝이는 풍선을 눌러 봐!';
         }
       }).observe(lsSky,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    }
+  }catch(e){}
+  /* 글자 마을 지도(#vMap): 열린 마을을 누르면 영웅이 길(#mRoad)을 따라 통통 이동한 뒤 입장 */
+  try{
+    var vMapEl=document.getElementById('vMap');
+    var vWalking=false, vPass=false;
+    function closestRoadLen(rd, L, x, y){
+      var best=0, bd=1e9, N=240;
+      for(var k=0;k<=N;k++){
+        var s=L*k/N, pt=rd.getPointAtLength(s);
+        var d=(pt.x-x)*(pt.x-x)+(pt.y-y)*(pt.y-y);
+        if(d<bd){ bd=d; best=s; }
+      }
+      return best;
+    }
+    if(vMapEl){
+      vMapEl.addEventListener('click',function(ev){
+        if(vPass) return;
+        var g=ev.target&&ev.target.closest?ev.target.closest('.mtw'):null;
+        if(!g||g.classList.contains('lock')) return;
+        if(vWalking){ ev.stopImmediatePropagation(); ev.preventDefault(); return; }
+        var rd=document.getElementById('mRoad');
+        var heroG=document.getElementById('mHero');
+        var sh=heroG?heroG.querySelector('ellipse'):null;
+        var sv=heroG?heroG.querySelector('svg'):null;
+        var t=+(g.dataset.t);
+        if(!rd||!heroG||!sh||!sv) return;
+        var targetEl=g.firstElementChild||g;
+        var bb=null;
+        try{ bb=targetEl.getBBox(); }catch(e){}
+        if(!bb||!bb.width) return;
+        var tx=bb.x+bb.width/2, ty=bb.y+bb.height;
+
+        ev.stopImmediatePropagation();
+        ev.preventDefault();
+
+        var L=rd.getTotalLength();
+        var lenA=closestRoadLen(rd, L, +sh.getAttribute('cx'), (+sh.getAttribute('cy'))-4);
+        var lenB=closestRoadLen(rd, L, tx, ty);
+        var dist=Math.abs(lenB-lenA);
+        var hw=76, hh=hw*1.1;
+
+        vWalking=true;
+        var dur=dist<14?240:Math.min(820, Math.max(460, dist*1.15));
+        var hops=dist<14?1:Math.max(2, Math.round(dist/110));
+        var t0=performance.now();
+
+        function finish(){
+          vWalking=false;
+          vPass=true;
+          try{ g.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); }catch(e){}
+          vPass=false;
+        }
+        function step(now){
+          var p=Math.min(1, (now-t0)/dur);
+          var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+          var s=lenA+(lenB-lenA)*e;
+          var pt=rd.getPointAtLength(s);
+          var hop=Math.abs(Math.sin(p*Math.PI*hops))*(dist<14?22:20);
+          var sc=1-(hop/20)*0.22;
+          sh.setAttribute('cx', pt.x.toFixed(1));
+          sh.setAttribute('cy', (pt.y+4).toFixed(1));
+          sh.setAttribute('rx', (28*sc).toFixed(1));
+          sv.setAttribute('x', (pt.x-hw/2).toFixed(1));
+          sv.setAttribute('y', (pt.y-hw*1.08-hop).toFixed(1));
+          sv.setAttribute('width', hw);
+          sv.setAttribute('height', hh);
+          if(p<1){ requestAnimationFrame(step); }
+          else { setTimeout(finish, 90); }
+        }
+        requestAnimationFrame(step);
+      }, true);
     }
   }catch(e){}
 })();
