@@ -2816,10 +2816,11 @@ body.scr-fac #fac .fMode .vb.on{
 }
 body.scr-fac #fac .fMode .vb.on:active{transform:translateY(2px);box-shadow:0 0 0 #DE6628!important;}
 body.scr-fac #fac .fMode #fBook{
-  position:absolute!important;top:0!important;right:0!important;z-index:20!important;
-  flex:none!important;width:44px!important;height:44px!important;min-height:44px!important;
-  padding:0!important;font-size:20px!important;background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;
-  box-shadow:0 2px 0 rgba(33,50,94,.08)!important;border-radius:999px!important;
+  position:absolute!important;top:-4px!important;right:0!important;z-index:20!important;
+  flex:none!important;width:52px!important;height:52px!important;min-height:52px!important;
+  padding:0!important;font-size:27px!important;background:#FFFDF8!important;border:2px solid #E6D8C5!important;
+  box-shadow:0 3px 0 rgba(33,50,94,.10)!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
 }
 
 body.scr-fac #fac{
@@ -2903,13 +2904,19 @@ body.scr-fac #fac #fDel{order:1;background:#F3EFE8!important;border-color:#C9BCA
 body.scr-fac #fac #fRead{order:2;background:#FFE9B8!important;border-color:#F0C26B!important;}
 body.scr-fac #fac #fSave{order:3;}
 /* 아래 글자 기계 버튼(#fMB): 위 공책 줄(#fNB)과 색·모양·크기 확실히 분리 */
-body.scr-fac #fac .fMB button{
-  border:1.5px solid #E6D8C5!important;box-shadow:0 2px 0 rgba(33,50,94,.08)!important;
-  width:44px!important;height:44px!important;min-height:0!important;border-radius:50%!important;
+body.scr-fac #fac .fMB button,
+body.scr-fac #fac .fMB .fHear,
+body.scr-fac #fac .fMB .fClr{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  flex:none!important;padding:0!important;box-sizing:border-box!important;
+  border-radius:50%!important;
 }
-body.scr-fac #fac .fMB button svg{width:20px!important;height:20px!important;}
-body.scr-fac #fac .fMB .fHear{background:#FFE9B8!important;border-color:#F0C26B!important;}
-body.scr-fac #fac .fMB .fClr{width:44px!important;height:44px!important;background:#FFFDF8!important;border-color:#E6D8C5!important;}
+body.scr-fac #fac .fMB button svg,
+body.scr-fac #fac .fMB .fHear svg,
+body.scr-fac #fac .fMB .fClr svg{
+  width:20px!important;height:20px!important;
+}
+body.scr-fac #fac .fMB .fClr{background:#FFFDF8!important;border:1.5px solid #E6D8C5!important;box-shadow:0 2px 0 rgba(33,50,94,.08)!important;}
 body.scr-fac #fac .fClr svg path{stroke:#C9654E!important;}
 body.scr-fac #fac .fXv{color:#B4643A!important;background:#FFF6EC!important;border:1.5px dashed #EBD3B8!important;border-radius:16px!important;}
 body.scr-fac #fac .fNB button.fSaveBtn{
@@ -3379,10 +3386,15 @@ body.scr-fac #fac #fSay,body.scr-words #words .say,body.scr-wmake #wmake .say{
   }
   body.scr-fac #fac.free{
     --fsl:clamp(40px, min(calc((100vw - 520px)/7), calc((100dvh - 210px)/1.5)), 84px);
-    grid-template-areas:"top top" "sub sub" "mach pad" "say say"!important;
+    grid-template-areas:"top top" "sub pad" "mach pad" "say say"!important;
   }
-  body.scr-fac #fac.free .fLine{--lh:clamp(40px, min(7.4vw, 7.4dvh), 86px)!important;}
-  body.scr-fac #fac.free .fNB button{height:40px!important;min-height:40px!important;}
+  body.scr-fac #fac.free .fLine{--lh:clamp(44px, min(7vw, 7.6dvh), 64px)!important;width:100%!important;flex:none!important;}
+  body.scr-fac #fac.free .fNote{
+    flex-direction:column!important;align-items:center!important;gap:10px!important;
+    width:min(440px,100%)!important;max-width:440px!important;margin-top:clamp(10px,3dvh,28px)!important;
+  }
+  body.scr-fac #fac.free .fNB{margin-left:0!important;justify-content:center!important;}
+  body.scr-fac #fac.free .fNB button{height:44px!important;min-height:44px!important;}
   body.scr-fac #fac > .top{
     grid-area:top;flex-wrap:nowrap!important;padding:0 54px!important;
     min-height:40px!important;row-gap:0!important;column-gap:10px!important;
@@ -3397,11 +3409,11 @@ body.scr-fac #fac #fSay,body.scr-words #words .say,body.scr-wmake #wmake .say{
     padding:0 16px!important;font-size:16px!important;
   }
   body.scr-fac #fac .fMode .buddy{width:34px!important;height:34px!important;display:block!important;}
-  body.scr-fac #fac .fMode #fBook{width:40px!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0!important;font-size:19px!important;}
+  body.scr-fac #fac .fMode #fBook{width:48px!important;min-width:0!important;height:48px!important;min-height:48px!important;padding:0!important;font-size:24px!important;}
   body.scr-fac #fac .fTop{display:contents!important;}
   body.scr-fac #fac .fTarget{grid-area:sub;justify-self:center;align-self:center;}
-  body.scr-fac #fac .fNote{grid-area:sub;align-self:center!important;justify-self:stretch!important;width:auto!important;}
-  body.scr-fac #fac .fMRow{grid-area:mach;justify-content:center!important;align-items:center!important;align-self:center!important;gap:8px!important;}
+  body.scr-fac #fac .fNote{grid-area:sub;align-self:end!important;justify-self:center!important;width:min(440px,100%)!important;max-width:440px!important;}
+  body.scr-fac #fac .fMRow{grid-area:mach;justify-content:center!important;align-items:start!important;align-self:start!important;padding-top:clamp(28px,6dvh,48px)!important;gap:8px!important;}
   body.scr-fac #fac .fWork{grid-area:pad;align-self:center!important;justify-self:stretch!important;width:100%!important;}
   body.scr-fac #fac .fPad{width:100%!important;gap:clamp(5px,1.1dvh,10px)!important;}
   body.scr-fac #fac #fSay{grid-area:say;}
