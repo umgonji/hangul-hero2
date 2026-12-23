@@ -3692,13 +3692,24 @@ body.scr-write #write.blankTab .wrPeek{right:-6px!important;bottom:-6px!importan
 #noteBook.on,#noteBook{z-index:80!important;}
 /* ── 앱 전체 스피커 버튼 통일 (노란 동그라미 + 네이비 아이콘) ── */
 body.scr-fac #fac.free:not(.hascur) .fMB .fHear{display:none!important;}
+/* 글자 기계(#fMach)는 절대 움직이지 않게 고정하고, #fMB(×·스피커)만 오른쪽에 절대 배치 */
+body.scr-fac #fac.free .fMRow{
+  position:relative!important;
+  flex-direction:row!important;align-items:center!important;justify-content:center!important;
+}
+body.scr-fac #fac.free .fMB{
+  position:absolute!important;left:calc(100% + 8px)!important;top:50%!important;transform:translateY(-50%)!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  z-index:10!important;
+}
+@media (orientation:landscape){
+  body.scr-fac #fac.free .fMRow{padding-right:52px!important;}
+  body.scr-fac #fac.free .fMB{left:calc(100% - 44px)!important;}
+}
 @media (orientation:portrait){
-  body.scr-fac #fac.free .fMRow{
-    flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;
-  }
-  body.scr-fac #fac.free .fMB{
-    flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:auto!important;
-  }
+  body.scr-fac #fac.free .fMach{--fs:clamp(46px,12.2vw,68px)!important;padding:10px 8px!important;gap:4px!important;}
+  body.scr-fac #fac.free .fMRow{max-width:calc(100% - 56px)!important;margin-left:auto!important;margin-right:auto!important;}
+  body.scr-fac #fac.free .fMB{left:calc(100% + 6px)!important;}
 }
 body #fSpk,body.scr-fac #fac #fRead,body.scr-fac #fac #fHear,body #mis .ask #again,body #lsSpk,body #wqSpk,body #trSpk,body .nbSay,body button.spk{
   background:#FFE9B8!important;
